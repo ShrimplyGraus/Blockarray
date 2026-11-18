@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "stained_marine_terracotta",
+  "key": {
+    "#": "blockarray:marine_terracotta",
+    "X": "minecraft:lime_dye"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "blockarray:lime_marine_terracotta"
+  }
+}

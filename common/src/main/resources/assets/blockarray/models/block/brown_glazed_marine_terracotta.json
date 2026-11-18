@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_glazed_terracotta",
+  "textures": {
+    "pattern": "blockarray:block/brown_glazed_marine_terracotta"
+  }
+}
