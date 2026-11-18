@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "blockarray",
+  "version": "${version}",
+  "name": "Blockarray",
+  "description": "Adds new blocks",
+  "authors": [
+    "ShrimplyGraus"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/blockarray",
+    "sources": "https://github.com/ShrimplyGraus/Blockarray",
+    "issues": "https://github.com/ShrimplyGraus/Blockarray/issues"
+  },
+  "license": [
+    "MIT",
+    "ARR (Assets)"
+  ],
+  "icon": "assets/blockarray/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.blockarray.fabric.BlockarrayMainFabric"
+    ],
+    "client": [
+      "net.blockarray.fabric.client.BlockarrayFabricClient"
+    ],
+    "modmenu": [
+      "net.blockarray.fabric.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "blockarray.mixins.json"
+  ],
+  "depends": {
+    "java": ">=25",
+    "minecraft": ">=${minecraft_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "fabricloader": ">=${loader_version}",
+    "cloth-config2": ">=${cloth_config_version}"
+  },
+  "custom": {
+    "mc-publish": {
+      "modrinth": "X",
+      "curseforge": 0
+    }
+  }
+}
