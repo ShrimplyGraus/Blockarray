@@ -1,0 +1,12 @@
+package net.blockarray.init;
+
+import net.blockarray.BlockarrayMain;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+
+public class WorldgenInit {
+
+    public static final ResourceKey<PlacedFeature> DISK_MARINE_CLAY = ResourceKey.create(Registries.PLACED_FEATURE, BlockarrayMain.identifierOf("disk_marine_clay"));
+
+}

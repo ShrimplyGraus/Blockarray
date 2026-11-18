@@ -1,10 +1,13 @@
 package net.blockarray.platform;
 
 import net.blockarray.platform.services.INetworkHelper;
+import net.blockarray.platform.services.IPlatformHelper;
 
 import java.util.ServiceLoader;
 
 public class Services {
+
+    public static final IPlatformHelper PLATFORM = load(IPlatformHelper.class);
 
     public static INetworkHelper network() {
         return NetworkHolder.NETWORK;

@@ -1,0 +1,63 @@
+package net.blockarray.init;
+
+import net.blockarray.BlockarrayMain;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.GlazedTerracottaBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
+public class BlockInit {
+
+    private static final Map<String, Block> BLOCKS = new LinkedHashMap<>();
+
+    public static Block MARINE_CLAY;
+    public static Block MARINE_TERRACOTTA;
+    public static final Map<DyeColor, Block> DYED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, Block> GLAZED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
+
+    public static void registerBlocks(BiConsumer<Identifier, Block> registrar) {
+        MARINE_CLAY = register(registrar, "marine_clay", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL));
+        MARINE_TERRACOTTA = register(registrar, "marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
+        for (DyeColor color : DyeColor.values()) {
+            DYED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(color.getTerracottaColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+        }
+        for (DyeColor color : DyeColor.values()) {
+            GLAZED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_glazed_marine_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.of().mapColor(color.getMapColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.4F).pushReaction(PushReaction.PUSH)));
+        }
+    }
+
+    public static void registerBlockItems(BiConsumer<Identifier, Item> registrar) {
+        BLOCKS.forEach((id, block) -> registerBlockItem(registrar, id, block, BlockItem::new));
+    }
+
+    private static Block register(BiConsumer<Identifier, Block> registrar, String id, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+        Identifier identifier = BlockarrayMain.identifierOf(id);
+        Block block = factory.apply(properties.setId(ResourceKey.create(Registries.BLOCK, identifier)));
+        registrar.accept(identifier, block);
+        BLOCKS.put(id, block);
+        return block;
+    }
+
+    private static void registerBlockItem(BiConsumer<Identifier, Item> registrar, String id, Block block, BiFunction<Block, Item.Properties, Item> itemFactory) {
+        Identifier identifier = BlockarrayMain.identifierOf(id);
+        Item item = itemFactory.apply(block, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, identifier)).useBlockDescriptionPrefix());
+        registrar.accept(identifier, item);
+        ItemInit.TAB_ITEMS.add(item);
+    }
+}

@@ -1,13 +1,27 @@
 package net.blockarray.fabric;
 
 import net.blockarray.BlockarrayMain;
+import net.blockarray.init.BlockInit;
+import net.blockarray.init.ItemInit;
+import net.blockarray.init.WorldgenInit;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.levelgen.GenerationStep;
 
 public class BlockarrayMainFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
         BlockarrayMain.init();
+        BlockInit.registerBlocks((id, block) -> Registry.register(BuiltInRegistries.BLOCK, id, block));
+        BlockInit.registerBlockItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
+        ItemInit.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
+        ItemInit.registerCreativeModeTab((id, tab) -> Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab));
+        BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OCEAN), GenerationStep.Decoration.UNDERGROUND_ORES, WorldgenInit.DISK_MARINE_CLAY);
     }
 
 }
