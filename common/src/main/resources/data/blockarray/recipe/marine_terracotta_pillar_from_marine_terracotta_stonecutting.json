@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:marine_terracotta",
+  "result": {
+    "id": "blockarray:marine_terracotta_pillar"
+  }
+}

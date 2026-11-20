@@ -4,6 +4,8 @@
     "item.blockarray.item_group": "Blockarray",
     "block.blockarray.marine_clay": "Marine Clay",
     "block.blockarray.marine_terracotta": "Marine Terracotta",
+    "block.blockarray.marine_terracotta_pillar": "Marine Terracotta Pillar",
+    "block.blockarray.chiseled_marine_terracotta_pillar": "Chiseled Marine Terracotta Pillar",
     "block.blockarray.white_marine_terracotta": "White Marine Terracotta",
     "block.blockarray.orange_marine_terracotta": "Orange Marine Terracotta",
     "block.blockarray.magenta_marine_terracotta": "Magenta Marine Terracotta",
@@ -35,5 +37,8 @@
     "block.blockarray.brown_glazed_marine_terracotta": "Brown Glazed Marine Terracotta",
     "block.blockarray.green_glazed_marine_terracotta": "Green Glazed Marine Terracotta",
     "block.blockarray.red_glazed_marine_terracotta": "Red Glazed Marine Terracotta",
-    "block.blockarray.black_glazed_marine_terracotta": "Black Glazed Marine Terracotta"
+    "block.blockarray.black_glazed_marine_terracotta": "Black Glazed Marine Terracotta",
+    "block.blockarray.feather": "Block of Feathers",
+    "block.blockarray.iron_grate": "Iron Grate",
+    "block.blockarray.stickmesh": "Stickmesh"
 }

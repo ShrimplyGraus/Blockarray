@@ -1,7 +1,11 @@
 package net.blockarray.init;
 
 import net.blockarray.BlockarrayMain;
+import net.blockarray.block.FeatherBlock;
+import net.blockarray.block.IronGrateBlock;
+import net.blockarray.block.StickmeshBlock;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
@@ -9,6 +13,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.GlazedTerracottaBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -28,18 +34,28 @@ public class BlockInit {
 
     public static Block MARINE_CLAY;
     public static Block MARINE_TERRACOTTA;
+    public static Block MARINE_TERRACOTTA_PILLAR;
+    public static Block CHISELED_MARINE_TERRACOTTA_PILLAR;
     public static final Map<DyeColor, Block> DYED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, Block> GLAZED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
+    public static Block FEATHER;
+    public static Block IRON_GRATE;
+    public static Block STICKMESH;
 
     public static void registerBlocks(BiConsumer<Identifier, Block> registrar) {
         MARINE_CLAY = register(registrar, "marine_clay", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL));
         MARINE_TERRACOTTA = register(registrar, "marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
+        MARINE_TERRACOTTA_PILLAR = register(registrar, "marine_terracotta_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
+        CHISELED_MARINE_TERRACOTTA_PILLAR = register(registrar, "chiseled_marine_terracotta_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
         for (DyeColor color : DyeColor.values()) {
             DYED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(color.getTerracottaColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
         }
         for (DyeColor color : DyeColor.values()) {
             GLAZED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_glazed_marine_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.of().mapColor(color.getMapColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.4F).pushReaction(PushReaction.PUSH)));
         }
+        FEATHER = register(registrar, "feather", FeatherBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).instrument(NoteBlockInstrument.FLUTE).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+        IRON_GRATE = register(registrar, "iron_grate", IronGrateBlock::new, BlockBehaviour.Properties.of().requiresCorrectToolForDrops().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.IRON_XYLOPHONE).strength(5F,6F).sound(SoundType.IRON).noOcclusion().isValidSpawn((state, level, pos, entityType) -> false).isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false));
+        STICKMESH = register(registrar, "stickmesh", StickmeshBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).instabreak().noOcclusion().isValidSpawn((state, level, pos, entityType) -> false).isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false));
     }
 
     public static void registerBlockItems(BiConsumer<Identifier, Item> registrar) {

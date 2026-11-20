@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "blockarray:marine_terracotta",
+    "blockarray:marine_terracotta_pillar",
+    "blockarray:chiseled_marine_terracotta_pillar",
     "blockarray:white_marine_terracotta",
     "blockarray:orange_marine_terracotta",
     "blockarray:magenta_marine_terracotta",
@@ -33,6 +35,7 @@
     "blockarray:brown_glazed_marine_terracotta",
     "blockarray:green_glazed_marine_terracotta",
     "blockarray:red_glazed_marine_terracotta",
-    "blockarray:black_glazed_marine_terracotta"
+    "blockarray:black_glazed_marine_terracotta",
+    "blockarray:iron_grate"
   ]
 }
