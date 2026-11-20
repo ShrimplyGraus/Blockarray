@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "blockarray:block/light_blue_marine_terracotta_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "blockarray:block/light_blue_marine_terracotta_pillar"
+    },
+    "axis=z": {
+      "model": "blockarray:block/light_blue_marine_terracotta_pillar_horizontal",
+      "x": 90
+    }
+  }
+}

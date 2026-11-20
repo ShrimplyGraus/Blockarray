@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "blockarray:block/red_marine_terracotta_pillar_top",
+    "side": "blockarray:block/red_chiseled_marine_terracotta_pillar"
+  }
+}

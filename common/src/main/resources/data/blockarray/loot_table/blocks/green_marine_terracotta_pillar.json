@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "blockarray:green_marine_terracotta_pillar"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "blockarray:blocks/green_marine_terracotta_pillar"
+}

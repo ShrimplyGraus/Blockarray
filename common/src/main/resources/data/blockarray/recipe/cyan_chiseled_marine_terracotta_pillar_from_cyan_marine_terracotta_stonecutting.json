@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:cyan_marine_terracotta",
+  "result": {
+    "id": "blockarray:cyan_chiseled_marine_terracotta_pillar"
+  }
+}

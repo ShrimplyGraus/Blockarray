@@ -37,6 +37,8 @@ public class BlockInit {
     public static Block MARINE_TERRACOTTA_PILLAR;
     public static Block CHISELED_MARINE_TERRACOTTA_PILLAR;
     public static final Map<DyeColor, Block> DYED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, Block> DYED_MARINE_TERRACOTTA_PILLAR = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, Block> DYED_CHISELED_MARINE_TERRACOTTA_PILLAR = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, Block> GLAZED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
     public static Block FEATHER;
     public static Block IRON_GRATE;
@@ -49,6 +51,12 @@ public class BlockInit {
         CHISELED_MARINE_TERRACOTTA_PILLAR = register(registrar, "chiseled_marine_terracotta_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
         for (DyeColor color : DyeColor.values()) {
             DYED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(color.getTerracottaColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+        }
+        for (DyeColor color : DyeColor.values()) {
+            DYED_MARINE_TERRACOTTA_PILLAR.put(color, register(registrar, color.getName() + "_marine_terracotta_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(color.getTerracottaColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+        }
+        for (DyeColor color : DyeColor.values()) {
+            DYED_CHISELED_MARINE_TERRACOTTA_PILLAR.put(color, register(registrar, color.getName() + "_chiseled_marine_terracotta_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(color.getTerracottaColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
         }
         for (DyeColor color : DyeColor.values()) {
             GLAZED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_glazed_marine_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.of().mapColor(color.getMapColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.4F).pushReaction(PushReaction.PUSH)));
