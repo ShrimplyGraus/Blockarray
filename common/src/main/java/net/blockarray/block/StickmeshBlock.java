@@ -17,7 +17,7 @@ public class StickmeshBlock extends TransparentBlock {
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (context.isDescending() && !context.isPlacement()) {
+        if (context.isDescending()) {
             return Shapes.empty();
         }
         return super.getCollisionShape(state, level, pos, context);
