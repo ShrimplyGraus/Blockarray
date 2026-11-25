@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "blockarray:block/garnet_lamp"
+    },
+    "lit=true": {
+      "model": "blockarray:block/garnet_lamp_on"
+    }
+  }
+}

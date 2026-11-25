@@ -89,5 +89,14 @@
     "block.blockarray.chiseled_periwinkle": "Chiseled Periwinkle",
     "block.blockarray.periwinkle_tiles": "Periwinkle Tiles",
     "block.blockarray.periwinkle_tile_stairs": "Periwinkle Tile Stairs",
-    "block.blockarray.periwinkle_tile_slab": "Periwinkle Tile Slab"
+    "block.blockarray.periwinkle_tile_slab": "Periwinkle Tile Slab",
+    "block.blockarray.garnet_block": "Block of Garnet",
+    "block.blockarray.budding_garnet": "Budding Garnet",
+    "block.blockarray.polished_garnet": "Polished Garnet",
+    "block.blockarray.small_garnet_bud": "Small Garnet Bud",
+    "block.blockarray.medium_garnet_bud": "Medium Garnet Bud",
+    "block.blockarray.large_garnet_bud": "Large Garnet Bud",
+    "block.blockarray.garnet_cluster": "Garnet Cluster",
+    "block.blockarray.garnet_lamp": "Garnet Lamp",
+    "item.blockarray.garnet": "Garnet"
 }

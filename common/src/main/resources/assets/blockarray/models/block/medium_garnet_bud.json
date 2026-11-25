@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "blockarray:block/medium_garnet_bud"
+  }
+}

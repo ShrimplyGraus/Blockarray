@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:garnet_block",
+  "result": {
+    "id": "blockarray:polished_garnet"
+  }
+}

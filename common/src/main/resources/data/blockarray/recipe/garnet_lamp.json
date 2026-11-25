@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "d": "blockarray:garnet",
+    "e": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "ddd",
+    "ded",
+    "ddd"
+  ],
+  "result": {
+    "id": "blockarray:garnet_lamp"
+  }
+}

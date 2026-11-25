@@ -3,7 +3,7 @@ package net.blockarray.fabric;
 import net.blockarray.BlockarrayMain;
 import net.blockarray.init.BlockInit;
 import net.blockarray.init.ItemInit;
-import net.blockarray.init.WorldgenInit;
+import net.blockarray.init.WorldInit;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -22,8 +22,9 @@ public class BlockarrayMainFabric implements ModInitializer {
         BlockInit.registerBlockItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
         ItemInit.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
         ItemInit.registerCreativeModeTab((id, tab) -> Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab));
-        BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OCEAN), GenerationStep.Decoration.UNDERGROUND_ORES, WorldgenInit.DISK_MARINE_CLAY);
-        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.DESERT), GenerationStep.Decoration.LOCAL_MODIFICATIONS, WorldgenInit.ORE_PERIWINKLE);
+        BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OCEAN), GenerationStep.Decoration.UNDERGROUND_ORES, WorldInit.DISK_MARINE_CLAY);
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.DESERT), GenerationStep.Decoration.LOCAL_MODIFICATIONS, WorldInit.ORE_PERIWINKLE);
+        BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OVERWORLD), GenerationStep.Decoration.LOCAL_MODIFICATIONS, WorldInit.GARNET_GEODE);
     }
 
 }

@@ -2,7 +2,9 @@ package net.blockarray.init;
 
 import net.blockarray.BlockarrayMain;
 import net.blockarray.block.BlockarrayStairBlock;
+import net.blockarray.block.BuddingGarnetBlock;
 import net.blockarray.block.FeatherBlock;
+import net.blockarray.block.GarnetLampBlock;
 import net.blockarray.block.IronGrateBlock;
 import net.blockarray.block.StickmeshBlock;
 import net.minecraft.core.BlockPos;
@@ -14,6 +16,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.AmethystBlock;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.GlazedTerracottaBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
@@ -70,6 +74,15 @@ public class BlockInit {
     public static Block PERIWINKLE_TILE_STAIRS;
     public static Block PERIWINKLE_TILE_SLAB;
 
+    public static Block GARNET_BLOCK;
+    public static Block BUDDING_GARNET;
+    public static Block POLISHED_GARNET;
+    public static Block SMALL_GARNET_BUD;
+    public static Block MEDIUM_GARNET_BUD;
+    public static Block LARGE_GARNET_BUD;
+    public static Block GARNET_CLUSTER;
+    public static Block GARNET_LAMP;
+
     public static void registerBlocks(BiConsumer<Identifier, Block> registrar) {
         MARINE_CLAY = register(registrar, "marine_clay", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL));
         MARINE_TERRACOTTA = register(registrar, "marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
@@ -109,6 +122,15 @@ public class BlockInit {
         PERIWINKLE_TILES = register(registrar, "periwinkle_tiles", Block::new, BlockBehaviour.Properties.ofLegacyCopy(PERIWINKLE));
         PERIWINKLE_TILE_STAIRS = registerStairs(registrar, "periwinkle_tile_stairs", PERIWINKLE_TILES);
         PERIWINKLE_TILE_SLAB = registerSlab(registrar, "periwinkle_tile_slab", PERIWINKLE_TILES);
+
+        GARNET_BLOCK = register(registrar, "garnet_block", AmethystBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.5F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops());
+        BUDDING_GARNET = register(registrar, "budding_garnet", BuddingGarnetBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).randomTicks().strength(1.5F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops().pushReaction(PushReaction.POPPED));
+        POLISHED_GARNET = register(registrar, "polished_garnet", AmethystBlock::new, BlockBehaviour.Properties.ofLegacyCopy(GARNET_BLOCK));
+        SMALL_GARNET_BUD = registerGarnetCluster(registrar, "small_garnet_bud", 3.0F, 8.0F, SoundType.SMALL_AMETHYST_BUD, 1);
+        MEDIUM_GARNET_BUD = registerGarnetCluster(registrar, "medium_garnet_bud", 4.0F, 10.0F, SoundType.LARGE_AMETHYST_BUD, 2);
+        LARGE_GARNET_BUD = registerGarnetCluster(registrar, "large_garnet_bud", 5.0F, 10.0F, SoundType.MEDIUM_AMETHYST_BUD, 4);
+        GARNET_CLUSTER = registerGarnetCluster(registrar, "garnet_cluster", 7.0F, 10.0F, SoundType.AMETHYST_CLUSTER, 5);
+        GARNET_LAMP = register(registrar, "garnet_lamp", GarnetLampBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.3F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(GarnetLampBlock.LIT) ? 15 : 0));
     }
 
     public static void registerBlockItems(BiConsumer<Identifier, Item> registrar) {
@@ -133,6 +155,10 @@ public class BlockInit {
 
     private static Block registerWall(BiConsumer<Identifier, Block> registrar, String id, Block base) {
         return register(registrar, id, WallBlock::new, BlockBehaviour.Properties.ofLegacyCopy(base).forceSolidOn());
+    }
+
+    private static Block registerGarnetCluster(BiConsumer<Identifier, Block> registrar, String id, float height, float width, SoundType sound, int light) {
+        return register(registrar, id, properties -> new AmethystClusterBlock(height, width, properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).forceSolidOn().noOcclusion().sound(sound).strength(1.5F).lightLevel(state -> light).pushReaction(PushReaction.POPPED));
     }
 
     private static boolean nearPlaneIntersectsOutline(BlockState state, BlockGetter level, BlockPos pos, AABB nearPlaneBox) {

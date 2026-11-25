@@ -85,6 +85,13 @@
     "blockarray:chiseled_periwinkle",
     "blockarray:periwinkle_tiles",
     "blockarray:periwinkle_tile_stairs",
-    "blockarray:periwinkle_tile_slab"
+    "blockarray:periwinkle_tile_slab",
+    "blockarray:garnet_block",
+    "blockarray:budding_garnet",
+    "blockarray:polished_garnet",
+    "blockarray:small_garnet_bud",
+    "blockarray:medium_garnet_bud",
+    "blockarray:large_garnet_bud",
+    "blockarray:garnet_cluster"
   ]
 }

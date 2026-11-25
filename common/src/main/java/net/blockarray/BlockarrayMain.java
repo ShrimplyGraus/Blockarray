@@ -1,6 +1,5 @@
 package net.blockarray;
 
-import net.blockarray.init.BlockInit;
 import net.blockarray.init.ConfigInit;
 import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;

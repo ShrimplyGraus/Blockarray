@@ -20,8 +20,10 @@ public class ItemInit {
     public static final ResourceKey<CreativeModeTab> BLOCKARRAY_ITEM_GROUP = ResourceKey.create(Registries.CREATIVE_MODE_TAB, BlockarrayMain.identifierOf("item_group"));
     public static final List<Item> TAB_ITEMS = new ArrayList<>();
 
-    public static void registerItems(BiConsumer<Identifier, Item> registrar) {
+    public static Item GARNET;
 
+    public static void registerItems(BiConsumer<Identifier, Item> registrar) {
+        GARNET = register(registrar, "garnet", Item::new, new Item.Properties());
     }
 
     public static void registerCreativeModeTab(BiConsumer<Identifier, CreativeModeTab> registrar) {
