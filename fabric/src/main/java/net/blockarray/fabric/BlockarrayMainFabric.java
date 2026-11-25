@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
 public class BlockarrayMainFabric implements ModInitializer {
@@ -22,6 +23,7 @@ public class BlockarrayMainFabric implements ModInitializer {
         ItemInit.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
         ItemInit.registerCreativeModeTab((id, tab) -> Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab));
         BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OCEAN), GenerationStep.Decoration.UNDERGROUND_ORES, WorldgenInit.DISK_MARINE_CLAY);
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.DESERT), GenerationStep.Decoration.LOCAL_MODIFICATIONS, WorldgenInit.ORE_PERIWINKLE);
     }
 
 }

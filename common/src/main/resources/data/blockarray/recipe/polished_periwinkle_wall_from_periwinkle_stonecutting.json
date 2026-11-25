@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:periwinkle",
+  "result": {
+    "id": "blockarray:polished_periwinkle_wall"
+  }
+}

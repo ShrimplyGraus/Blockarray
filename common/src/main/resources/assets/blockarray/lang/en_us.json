@@ -73,5 +73,21 @@
     "block.blockarray.glazed_marine_terracotta": "Glazed Marine Terracotta",
     "block.blockarray.feather": "Block of Feathers",
     "block.blockarray.iron_grate": "Iron Grate",
-    "block.blockarray.stickmesh": "Stickmesh"
+    "block.blockarray.stickmesh": "Stickmesh",
+    "block.blockarray.periwinkle": "Periwinkle",
+    "block.blockarray.periwinkle_stairs": "Periwinkle Stairs",
+    "block.blockarray.periwinkle_slab": "Periwinkle Slab",
+    "block.blockarray.periwinkle_wall": "Periwinkle Wall",
+    "block.blockarray.polished_periwinkle": "Polished Periwinkle",
+    "block.blockarray.polished_periwinkle_stairs": "Polished Periwinkle Stairs",
+    "block.blockarray.polished_periwinkle_slab": "Polished Periwinkle Slab",
+    "block.blockarray.polished_periwinkle_wall": "Polished Periwinkle Wall",
+    "block.blockarray.periwinkle_bricks": "Periwinkle Bricks",
+    "block.blockarray.periwinkle_brick_stairs": "Periwinkle Brick Stairs",
+    "block.blockarray.periwinkle_brick_slab": "Periwinkle Brick Slab",
+    "block.blockarray.periwinkle_brick_wall": "Periwinkle Brick Wall",
+    "block.blockarray.chiseled_periwinkle": "Chiseled Periwinkle",
+    "block.blockarray.periwinkle_tiles": "Periwinkle Tiles",
+    "block.blockarray.periwinkle_tile_stairs": "Periwinkle Tile Stairs",
+    "block.blockarray.periwinkle_tile_slab": "Periwinkle Tile Slab"
 }

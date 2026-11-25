@@ -8,5 +8,6 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 public class WorldgenInit {
 
     public static final ResourceKey<PlacedFeature> DISK_MARINE_CLAY = ResourceKey.create(Registries.PLACED_FEATURE, BlockarrayMain.identifierOf("disk_marine_clay"));
+    public static final ResourceKey<PlacedFeature> ORE_PERIWINKLE = ResourceKey.create(Registries.PLACED_FEATURE, BlockarrayMain.identifierOf("ore_periwinkle"));
 
 }

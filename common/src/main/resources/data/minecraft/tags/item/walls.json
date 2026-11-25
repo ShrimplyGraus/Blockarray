@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "blockarray:periwinkle_wall",
+    "blockarray:polished_periwinkle_wall",
+    "blockarray:periwinkle_brick_wall"
+  ]
+}

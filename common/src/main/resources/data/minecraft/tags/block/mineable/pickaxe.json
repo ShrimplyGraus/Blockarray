@@ -69,6 +69,22 @@
     "blockarray:red_glazed_marine_terracotta",
     "blockarray:black_glazed_marine_terracotta",
     "blockarray:glazed_marine_terracotta",
-    "blockarray:iron_grate"
+    "blockarray:iron_grate",
+    "blockarray:periwinkle",
+    "blockarray:periwinkle_stairs",
+    "blockarray:periwinkle_slab",
+    "blockarray:periwinkle_wall",
+    "blockarray:polished_periwinkle",
+    "blockarray:polished_periwinkle_stairs",
+    "blockarray:polished_periwinkle_slab",
+    "blockarray:polished_periwinkle_wall",
+    "blockarray:periwinkle_bricks",
+    "blockarray:periwinkle_brick_stairs",
+    "blockarray:periwinkle_brick_slab",
+    "blockarray:periwinkle_brick_wall",
+    "blockarray:chiseled_periwinkle",
+    "blockarray:periwinkle_tiles",
+    "blockarray:periwinkle_tile_stairs",
+    "blockarray:periwinkle_tile_slab"
   ]
 }

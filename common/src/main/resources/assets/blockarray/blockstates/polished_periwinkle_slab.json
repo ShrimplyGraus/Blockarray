@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "blockarray:block/polished_periwinkle_slab"
+    },
+    "type=double": {
+      "model": "blockarray:block/polished_periwinkle"
+    },
+    "type=top": {
+      "model": "blockarray:block/polished_periwinkle_slab_top"
+    }
+  }
+}

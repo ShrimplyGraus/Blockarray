@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:periwinkle_bricks",
+  "result": {
+    "id": "blockarray:periwinkle_tile_stairs"
+  }
+}

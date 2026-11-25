@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "blockarray:block/periwinkle_bricks",
+    "side": "blockarray:block/periwinkle_bricks",
+    "top": "blockarray:block/periwinkle_bricks"
+  }
+}

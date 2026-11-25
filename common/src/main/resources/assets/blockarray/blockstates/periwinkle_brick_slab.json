@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "blockarray:block/periwinkle_brick_slab"
+    },
+    "type=double": {
+      "model": "blockarray:block/periwinkle_bricks"
+    },
+    "type=top": {
+      "model": "blockarray:block/periwinkle_brick_slab_top"
+    }
+  }
+}

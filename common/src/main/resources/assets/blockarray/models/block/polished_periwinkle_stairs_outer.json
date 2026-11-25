@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "blockarray:block/polished_periwinkle",
+    "side": "blockarray:block/polished_periwinkle",
+    "top": "blockarray:block/polished_periwinkle"
+  }
+}
