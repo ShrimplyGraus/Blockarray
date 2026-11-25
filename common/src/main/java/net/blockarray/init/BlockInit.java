@@ -83,6 +83,12 @@ public class BlockInit {
     public static Block GARNET_CLUSTER;
     public static Block GARNET_LAMP;
 
+    public static Block HOLLOW_SANDY_SHELL;
+    public static Block HOLLOW_SPUME_SHELL;
+    public static Block HOLLOW_INTERTIDAL_SHELL;
+    public static Block HOLLOW_BATHYAL_SHELL;
+    public static Block HOLLOW_ABYSSAL_SHELL;
+
     public static void registerBlocks(BiConsumer<Identifier, Block> registrar) {
         MARINE_CLAY = register(registrar, "marine_clay", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL));
         MARINE_TERRACOTTA = register(registrar, "marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
@@ -131,6 +137,12 @@ public class BlockInit {
         LARGE_GARNET_BUD = registerGarnetCluster(registrar, "large_garnet_bud", 5.0F, 10.0F, SoundType.MEDIUM_AMETHYST_BUD, 4);
         GARNET_CLUSTER = registerGarnetCluster(registrar, "garnet_cluster", 7.0F, 10.0F, SoundType.AMETHYST_CLUSTER, 5);
         GARNET_LAMP = register(registrar, "garnet_lamp", GarnetLampBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.3F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(GarnetLampBlock.LIT) ? 15 : 0));
+
+        HOLLOW_SANDY_SHELL = registerShell(registrar, "hollow_sandy_shell", MapColor.SAND);
+        HOLLOW_SPUME_SHELL = registerShell(registrar, "hollow_spume_shell", MapColor.QUARTZ);
+        HOLLOW_INTERTIDAL_SHELL = registerShell(registrar, "hollow_intertidal_shell", MapColor.COLOR_LIGHT_BLUE);
+        HOLLOW_BATHYAL_SHELL = registerShell(registrar, "hollow_bathyal_shell", MapColor.COLOR_BLUE);
+        HOLLOW_ABYSSAL_SHELL = registerShell(registrar, "hollow_abyssal_shell", MapColor.COLOR_BLACK);
     }
 
     public static void registerBlockItems(BiConsumer<Identifier, Item> registrar) {
@@ -159,6 +171,10 @@ public class BlockInit {
 
     private static Block registerGarnetCluster(BiConsumer<Identifier, Block> registrar, String id, float height, float width, SoundType sound, int light) {
         return register(registrar, id, properties -> new AmethystClusterBlock(height, width, properties), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).forceSolidOn().noOcclusion().sound(sound).strength(1.5F).lightLevel(state -> light).pushReaction(PushReaction.POPPED));
+    }
+
+    private static Block registerShell(BiConsumer<Identifier, Block> registrar, String id, MapColor mapColor) {
+        return register(registrar, id, Block::new, BlockBehaviour.Properties.of().mapColor(mapColor).instrument(NoteBlockInstrument.XYLOPHONE).requiresCorrectToolForDrops().strength(2.0F).sound(SoundType.BONE_BLOCK));
     }
 
     private static boolean nearPlaneIntersectsOutline(BlockState state, BlockGetter level, BlockPos pos, AABB nearPlaneBox) {

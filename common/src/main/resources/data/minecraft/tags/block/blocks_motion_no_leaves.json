@@ -96,6 +96,11 @@
     "blockarray:medium_garnet_bud",
     "blockarray:large_garnet_bud",
     "blockarray:garnet_cluster",
-    "blockarray:garnet_lamp"
+    "blockarray:garnet_lamp",
+    "blockarray:hollow_sandy_shell",
+    "blockarray:hollow_spume_shell",
+    "blockarray:hollow_intertidal_shell",
+    "blockarray:hollow_bathyal_shell",
+    "blockarray:hollow_abyssal_shell"
   ]
 }

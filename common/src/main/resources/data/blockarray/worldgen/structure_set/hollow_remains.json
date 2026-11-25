@@ -1,0 +1,70 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 728114593,
+    "separation": 6,
+    "spacing": 16
+  },
+  "structures": [
+    {
+      "structure": "blockarray:small_sandy_hollow_remain",
+      "weight": 4
+    },
+    {
+      "structure": "blockarray:sandy_hollow_remain",
+      "weight": 3
+    },
+    {
+      "structure": "blockarray:big_sandy_hollow_remain",
+      "weight": 1
+    },
+    {
+      "structure": "blockarray:small_spume_hollow_remain",
+      "weight": 4
+    },
+    {
+      "structure": "blockarray:spume_hollow_remain",
+      "weight": 3
+    },
+    {
+      "structure": "blockarray:big_spume_hollow_remain",
+      "weight": 1
+    },
+    {
+      "structure": "blockarray:small_intertidal_hollow_remain",
+      "weight": 4
+    },
+    {
+      "structure": "blockarray:intertidal_hollow_remain",
+      "weight": 3
+    },
+    {
+      "structure": "blockarray:big_intertidal_hollow_remain",
+      "weight": 1
+    },
+    {
+      "structure": "blockarray:small_bathyal_hollow_remain",
+      "weight": 4
+    },
+    {
+      "structure": "blockarray:bathyal_hollow_remain",
+      "weight": 3
+    },
+    {
+      "structure": "blockarray:big_bathyal_hollow_remain",
+      "weight": 1
+    },
+    {
+      "structure": "blockarray:small_abyssal_hollow_remain",
+      "weight": 4
+    },
+    {
+      "structure": "blockarray:abyssal_hollow_remain",
+      "weight": 3
+    },
+    {
+      "structure": "blockarray:big_abyssal_hollow_remain",
+      "weight": 1
+    }
+  ]
+}
