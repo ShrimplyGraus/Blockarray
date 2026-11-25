@@ -35,11 +35,13 @@ public class BlockInit {
     public static Block MARINE_CLAY;
     public static Block MARINE_TERRACOTTA;
     public static Block MARINE_TERRACOTTA_PILLAR;
+    public static Block GLAZED_TERRACOTTA_PILLAR;
     public static Block CHISELED_MARINE_TERRACOTTA_PILLAR;
     public static final Map<DyeColor, Block> DYED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, Block> DYED_MARINE_TERRACOTTA_PILLAR = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, Block> DYED_CHISELED_MARINE_TERRACOTTA_PILLAR = new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, Block> GLAZED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
+    public static Block GLAZED_MARINE_TERRACOTTA;
+    public static final Map<DyeColor, Block> DYED_GLAZED_MARINE_TERRACOTTA = new EnumMap<>(DyeColor.class);
     public static Block FEATHER;
     public static Block IRON_GRATE;
     public static Block STICKMESH;
@@ -59,8 +61,10 @@ public class BlockInit {
             DYED_CHISELED_MARINE_TERRACOTTA_PILLAR.put(color, register(registrar, color.getName() + "_chiseled_marine_terracotta_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(color.getTerracottaColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
         }
         for (DyeColor color : DyeColor.values()) {
-            GLAZED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_glazed_marine_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.of().mapColor(color.getMapColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.4F).pushReaction(PushReaction.PUSH)));
+            DYED_GLAZED_MARINE_TERRACOTTA.put(color, register(registrar, color.getName() + "_glazed_marine_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.of().mapColor(color.getMapColor()).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.4F).pushReaction(PushReaction.PUSH)));
         }
+        GLAZED_MARINE_TERRACOTTA = register(registrar, "glazed_marine_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.4F).pushReaction(PushReaction.PUSH));
+
         FEATHER = register(registrar, "feather", FeatherBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).instrument(NoteBlockInstrument.FLUTE).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
         IRON_GRATE = register(registrar, "iron_grate", IronGrateBlock::new, BlockBehaviour.Properties.of().requiresCorrectToolForDrops().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.IRON_XYLOPHONE).strength(5F,6F).sound(SoundType.IRON).noOcclusion().isValidSpawn((state, level, pos, entityType) -> false).isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false));
         STICKMESH = register(registrar, "stickmesh", StickmeshBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).instabreak().noOcclusion().isValidSpawn((state, level, pos, entityType) -> false).isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false));
