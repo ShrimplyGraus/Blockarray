@@ -22,7 +22,7 @@
       "id": "minecraft:calcite"
     },
     "outer_layer_provider": {
-      "id": "minecraft:smooth_basalt"
+      "id": "minecraft:tuff"
     }
   },
   "crack": {

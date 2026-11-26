@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "blockarray:block/hollow_bathyal_shell"
+    "end": "blockarray:block/hollow_bathyal_shell_top",
+    "side": "blockarray:block/hollow_bathyal_shell"
   }
 }

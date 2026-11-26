@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 6
+      "chance": 32
     },
     {
       "type": "minecraft:in_square"
@@ -11,12 +11,6 @@
     {
       "type": "minecraft:heightmap",
       "heightmap": "OCEAN_FLOOR_WG"
-    },
-    {
-      "type": "minecraft:offset",
-      "x": 0,
-      "y": -2,
-      "z": 0
     },
     {
       "type": "minecraft:biome"
