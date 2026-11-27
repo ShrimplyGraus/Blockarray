@@ -4,7 +4,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "blockarray:hollow_remain/bathyal_hollow_remain",
-        "processors": "minecraft:empty",
+        "processors": "blockarray:hollow_remain",
         "projection": "rigid"
       },
       "weight": 1

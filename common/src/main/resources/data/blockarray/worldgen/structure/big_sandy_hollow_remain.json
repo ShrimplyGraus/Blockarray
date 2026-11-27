@@ -6,7 +6,7 @@
   "size": 1,
   "spawn_overrides": {},
   "start_height": {
-    "absolute": -2
+    "absolute": -1
   },
   "start_pool": "blockarray:hollow_remain/big_sandy_hollow_remain",
   "step": "surface_structures",
