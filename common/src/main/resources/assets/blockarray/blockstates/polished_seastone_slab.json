@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "blockarray:block/polished_seastone_slab"
+    },
+    "type=double": {
+      "model": "blockarray:block/polished_seastone"
+    },
+    "type=top": {
+      "model": "blockarray:block/polished_seastone_slab_top"
+    }
+  }
+}

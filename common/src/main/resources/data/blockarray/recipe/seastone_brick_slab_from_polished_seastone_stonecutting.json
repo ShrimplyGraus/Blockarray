@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:polished_seastone",
+  "result": {
+    "count": 2,
+    "id": "blockarray:seastone_brick_slab"
+  }
+}

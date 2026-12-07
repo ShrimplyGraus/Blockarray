@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:seastone_bricks",
+  "result": {
+    "id": "blockarray:seastone_brick_wall"
+  }
+}

@@ -95,6 +95,20 @@ public class BlockInit {
 
     public static final Map<Block, Block> DECORATED_PLANKS = new LinkedHashMap<>();
 
+    public static Block SEASTONE;
+    public static Block SEASTONE_STAIRS;
+    public static Block SEASTONE_SLAB;
+    public static Block SEASTONE_WALL;
+    public static Block SEASTONE_BRICKS;
+    public static Block SEASTONE_BRICK_STAIRS;
+    public static Block SEASTONE_BRICK_SLAB;
+    public static Block SEASTONE_BRICK_WALL;
+    public static Block POLISHED_SEASTONE;
+    public static Block POLISHED_SEASTONE_STAIRS;
+    public static Block POLISHED_SEASTONE_SLAB;
+    public static Block POLISHED_SEASTONE_WALL;
+    public static Block SEASTONE_PILLAR;
+
     public static void registerBlocks(BiConsumer<Identifier, Block> registrar) {
         MARINE_CLAY = register(registrar, "marine_clay", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL));
         MARINE_TERRACOTTA = register(registrar, "marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
@@ -153,6 +167,20 @@ public class BlockInit {
         for (Block planks : List.of(Blocks.OAK_PLANKS, Blocks.SPRUCE_PLANKS, Blocks.BIRCH_PLANKS, Blocks.JUNGLE_PLANKS, Blocks.ACACIA_PLANKS, Blocks.DARK_OAK_PLANKS, Blocks.MANGROVE_PLANKS, Blocks.CHERRY_PLANKS, Blocks.PALE_OAK_PLANKS, Blocks.POPLAR_PLANKS, Blocks.BAMBOO_PLANKS, Blocks.CRIMSON_PLANKS, Blocks.WARPED_PLANKS)) {
             DECORATED_PLANKS.put(planks, register(registrar, "decorated_" + BuiltInRegistries.BLOCK.getKey(planks).getPath(), Block::new, BlockBehaviour.Properties.ofLegacyCopy(planks)));
         }
+
+        SEASTONE = register(registrar, "seastone", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F));
+        SEASTONE_STAIRS = registerStairs(registrar, "seastone_stairs", SEASTONE);
+        SEASTONE_SLAB = registerSlab(registrar, "seastone_slab", SEASTONE);
+        SEASTONE_WALL = registerWall(registrar, "seastone_wall", SEASTONE);
+        SEASTONE_BRICKS = register(registrar, "seastone_bricks", Block::new, BlockBehaviour.Properties.ofLegacyCopy(SEASTONE));
+        SEASTONE_BRICK_STAIRS = registerStairs(registrar, "seastone_brick_stairs", SEASTONE_BRICKS);
+        SEASTONE_BRICK_SLAB = registerSlab(registrar, "seastone_brick_slab", SEASTONE_BRICKS);
+        SEASTONE_BRICK_WALL = registerWall(registrar, "seastone_brick_wall", SEASTONE_BRICKS);
+        POLISHED_SEASTONE = register(registrar, "polished_seastone", Block::new, BlockBehaviour.Properties.ofLegacyCopy(SEASTONE));
+        POLISHED_SEASTONE_STAIRS = registerStairs(registrar, "polished_seastone_stairs", POLISHED_SEASTONE);
+        POLISHED_SEASTONE_SLAB = registerSlab(registrar, "polished_seastone_slab", POLISHED_SEASTONE);
+        POLISHED_SEASTONE_WALL = registerWall(registrar, "polished_seastone_wall", POLISHED_SEASTONE);
+        SEASTONE_PILLAR = register(registrar, "seastone_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.ofLegacyCopy(SEASTONE));
     }
 
     public static void registerFlammables() {

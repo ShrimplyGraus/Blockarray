@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "blockarray:garnet_block"
+    "blockarray:garnet_block",
+    "blockarray:seastone",
+    "blockarray:polished_seastone"
   ]
 }

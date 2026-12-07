@@ -116,5 +116,18 @@
     "block.blockarray.decorated_poplar_planks": "Decorated Poplar Planks",
     "block.blockarray.decorated_bamboo_planks": "Decorated Bamboo Planks",
     "block.blockarray.decorated_crimson_planks": "Decorated Crimson Planks",
-    "block.blockarray.decorated_warped_planks": "Decorated Warped Planks"
+    "block.blockarray.decorated_warped_planks": "Decorated Warped Planks",
+    "block.blockarray.seastone": "Seastone",
+    "block.blockarray.seastone_stairs": "Seastone Stairs",
+    "block.blockarray.seastone_slab": "Seastone Slab",
+    "block.blockarray.seastone_wall": "Seastone Wall",
+    "block.blockarray.seastone_bricks": "Seastone Bricks",
+    "block.blockarray.seastone_brick_stairs": "Seastone Brick Stairs",
+    "block.blockarray.seastone_brick_slab": "Seastone Brick Slab",
+    "block.blockarray.seastone_brick_wall": "Seastone Brick Wall",
+    "block.blockarray.polished_seastone": "Polished Seastone",
+    "block.blockarray.polished_seastone_stairs": "Polished Seastone Stairs",
+    "block.blockarray.polished_seastone_slab": "Polished Seastone Slab",
+    "block.blockarray.polished_seastone_wall": "Polished Seastone Wall",
+    "block.blockarray.seastone_pillar": "Seastone Pillar"
 }

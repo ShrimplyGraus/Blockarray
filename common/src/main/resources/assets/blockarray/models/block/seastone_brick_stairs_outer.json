@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "blockarray:block/seastone_bricks",
+    "side": "blockarray:block/seastone_bricks",
+    "top": "blockarray:block/seastone_bricks"
+  }
+}

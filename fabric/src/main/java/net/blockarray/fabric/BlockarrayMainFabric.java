@@ -24,6 +24,7 @@ public class BlockarrayMainFabric implements ModInitializer {
         ItemInit.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
         ItemInit.registerCreativeModeTab((id, tab) -> Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab));
         BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OCEAN), GenerationStep.Decoration.UNDERGROUND_ORES, WorldInit.DISK_MARINE_CLAY);
+        BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OCEAN), GenerationStep.Decoration.UNDERGROUND_ORES, WorldInit.ORE_SEASTONE);
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.DESERT), GenerationStep.Decoration.LOCAL_MODIFICATIONS, WorldInit.ORE_PERIWINKLE);
         BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OVERWORLD), GenerationStep.Decoration.LOCAL_MODIFICATIONS, WorldInit.GARNET_GEODE);
     }
