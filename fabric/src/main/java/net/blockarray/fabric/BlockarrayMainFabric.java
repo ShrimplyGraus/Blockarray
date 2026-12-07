@@ -19,6 +19,7 @@ public class BlockarrayMainFabric implements ModInitializer {
     public void onInitialize() {
         BlockarrayMain.init();
         BlockInit.registerBlocks((id, block) -> Registry.register(BuiltInRegistries.BLOCK, id, block));
+        BlockInit.registerFlammables();
         BlockInit.registerBlockItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
         ItemInit.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
         ItemInit.registerCreativeModeTab((id, tab) -> Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab));

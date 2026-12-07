@@ -103,5 +103,18 @@
     "block.blockarray.hollow_spume_shell": "Hollow Spume Shell",
     "block.blockarray.hollow_intertidal_shell": "Hollow Intertidal Shell",
     "block.blockarray.hollow_bathyal_shell": "Hollow Bathyal Shell",
-    "block.blockarray.hollow_abyssal_shell": "Hollow Abyssal Shell"
+    "block.blockarray.hollow_abyssal_shell": "Hollow Abyssal Shell",
+    "block.blockarray.decorated_oak_planks": "Decorated Oak Planks",
+    "block.blockarray.decorated_spruce_planks": "Decorated Spruce Planks",
+    "block.blockarray.decorated_birch_planks": "Decorated Birch Planks",
+    "block.blockarray.decorated_jungle_planks": "Decorated Jungle Planks",
+    "block.blockarray.decorated_acacia_planks": "Decorated Acacia Planks",
+    "block.blockarray.decorated_dark_oak_planks": "Decorated Dark Oak Planks",
+    "block.blockarray.decorated_mangrove_planks": "Decorated Mangrove Planks",
+    "block.blockarray.decorated_cherry_planks": "Decorated Cherry Planks",
+    "block.blockarray.decorated_pale_oak_planks": "Decorated Pale Oak Planks",
+    "block.blockarray.decorated_poplar_planks": "Decorated Poplar Planks",
+    "block.blockarray.decorated_bamboo_planks": "Decorated Bamboo Planks",
+    "block.blockarray.decorated_crimson_planks": "Decorated Crimson Planks",
+    "block.blockarray.decorated_warped_planks": "Decorated Warped Planks"
 }

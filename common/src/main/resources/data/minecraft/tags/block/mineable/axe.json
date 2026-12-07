@@ -1,6 +1,19 @@
 {
   "replace": false,
   "values": [
-    "blockarray:feather"
+    "blockarray:feather",
+    "blockarray:decorated_oak_planks",
+    "blockarray:decorated_spruce_planks",
+    "blockarray:decorated_birch_planks",
+    "blockarray:decorated_jungle_planks",
+    "blockarray:decorated_acacia_planks",
+    "blockarray:decorated_dark_oak_planks",
+    "blockarray:decorated_mangrove_planks",
+    "blockarray:decorated_cherry_planks",
+    "blockarray:decorated_pale_oak_planks",
+    "blockarray:decorated_poplar_planks",
+    "blockarray:decorated_bamboo_planks",
+    "blockarray:decorated_crimson_planks",
+    "blockarray:decorated_warped_planks"
   ]
 }

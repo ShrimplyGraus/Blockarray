@@ -4,9 +4,9 @@
   "package": "net.blockarray.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "FireBlockAccessor"
   ],
-  "client": [
-  ],
+  "client": [],
   "injectors": {
     "defaultRequire": 1
   }

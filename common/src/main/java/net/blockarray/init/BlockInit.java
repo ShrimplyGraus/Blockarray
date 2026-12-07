@@ -7,7 +7,9 @@ import net.blockarray.block.FeatherBlock;
 import net.blockarray.block.GarnetLampBlock;
 import net.blockarray.block.IronGrateBlock;
 import net.blockarray.block.StickmeshBlock;
+import net.blockarray.mixin.FireBlockAccessor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.AmethystBlock;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GlazedTerracottaBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -34,6 +37,7 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
@@ -89,6 +93,8 @@ public class BlockInit {
     public static Block HOLLOW_BATHYAL_SHELL;
     public static Block HOLLOW_ABYSSAL_SHELL;
 
+    public static final Map<Block, Block> DECORATED_PLANKS = new LinkedHashMap<>();
+
     public static void registerBlocks(BiConsumer<Identifier, Block> registrar) {
         MARINE_CLAY = register(registrar, "marine_clay", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL));
         MARINE_TERRACOTTA = register(registrar, "marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
@@ -143,6 +149,18 @@ public class BlockInit {
         HOLLOW_INTERTIDAL_SHELL = registerShell(registrar, "hollow_intertidal_shell", MapColor.COLOR_LIGHT_BLUE);
         HOLLOW_BATHYAL_SHELL = registerShell(registrar, "hollow_bathyal_shell", MapColor.COLOR_BLUE);
         HOLLOW_ABYSSAL_SHELL = registerShell(registrar, "hollow_abyssal_shell", MapColor.COLOR_BLACK);
+
+        for (Block planks : List.of(Blocks.OAK_PLANKS, Blocks.SPRUCE_PLANKS, Blocks.BIRCH_PLANKS, Blocks.JUNGLE_PLANKS, Blocks.ACACIA_PLANKS, Blocks.DARK_OAK_PLANKS, Blocks.MANGROVE_PLANKS, Blocks.CHERRY_PLANKS, Blocks.PALE_OAK_PLANKS, Blocks.POPLAR_PLANKS, Blocks.BAMBOO_PLANKS, Blocks.CRIMSON_PLANKS, Blocks.WARPED_PLANKS)) {
+            DECORATED_PLANKS.put(planks, register(registrar, "decorated_" + BuiltInRegistries.BLOCK.getKey(planks).getPath(), Block::new, BlockBehaviour.Properties.ofLegacyCopy(planks)));
+        }
+    }
+
+    public static void registerFlammables() {
+        DECORATED_PLANKS.forEach((planks, decorated) -> {
+            if (planks.defaultBlockState().ignitedByLava()) {
+                ((FireBlockAccessor) Blocks.FIRE).blockarray$setFlammable(decorated, 5, 20);
+            }
+        });
     }
 
     public static void registerBlockItems(BiConsumer<Identifier, Item> registrar) {
