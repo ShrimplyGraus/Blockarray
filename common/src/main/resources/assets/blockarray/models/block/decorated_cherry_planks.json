@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft:block/cherry_planks",
+    "end": "blockarray:block/decorated_cherry_planks_top",
     "side": "blockarray:block/decorated_cherry_planks"
   }
 }

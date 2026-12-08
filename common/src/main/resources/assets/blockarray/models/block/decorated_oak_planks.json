@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft:block/oak_planks",
+    "end": "blockarray:block/decorated_oak_planks_top",
     "side": "blockarray:block/decorated_oak_planks"
   }
 }
