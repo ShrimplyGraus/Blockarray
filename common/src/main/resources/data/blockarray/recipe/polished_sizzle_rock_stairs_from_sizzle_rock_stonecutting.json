@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "blockarray:sizzle_rock",
+  "result": {
+    "id": "blockarray:polished_sizzle_rock_stairs"
+  }
+}

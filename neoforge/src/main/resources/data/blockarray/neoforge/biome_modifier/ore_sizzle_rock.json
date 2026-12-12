@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "blockarray:ore_sizzle_rock",
+  "step": "underground_ores"
+}

@@ -7,6 +7,9 @@
     "blockarray:periwinkle_tile_slab",
     "blockarray:seastone_slab",
     "blockarray:seastone_brick_slab",
-    "blockarray:polished_seastone_slab"
+    "blockarray:polished_seastone_slab",
+    "blockarray:sizzle_rock_slab",
+    "blockarray:sizzle_rock_brick_slab",
+    "blockarray:polished_sizzle_rock_slab"
   ]
 }

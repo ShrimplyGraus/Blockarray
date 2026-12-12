@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "blockarray:block/sizzle_rock_lantern"
+    },
+    "lit=true": {
+      "model": "blockarray:block/sizzle_rock_lantern_on"
+    }
+  }
+}

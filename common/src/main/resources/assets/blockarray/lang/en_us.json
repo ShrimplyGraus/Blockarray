@@ -129,5 +129,19 @@
     "block.blockarray.polished_seastone_stairs": "Polished Seastone Stairs",
     "block.blockarray.polished_seastone_slab": "Polished Seastone Slab",
     "block.blockarray.polished_seastone_wall": "Polished Seastone Wall",
-    "block.blockarray.seastone_pillar": "Seastone Pillar"
+    "block.blockarray.seastone_pillar": "Seastone Pillar",
+    "block.blockarray.sizzle_rock": "Sizzle Rock",
+    "block.blockarray.sizzle_rock_stairs": "Sizzle Rock Stairs",
+    "block.blockarray.sizzle_rock_slab": "Sizzle Rock Slab",
+    "block.blockarray.sizzle_rock_wall": "Sizzle Rock Wall",
+    "block.blockarray.sizzle_rock_bricks": "Sizzle Rock Bricks",
+    "block.blockarray.sizzle_rock_brick_stairs": "Sizzle Rock Brick Stairs",
+    "block.blockarray.sizzle_rock_brick_slab": "Sizzle Rock Brick Slab",
+    "block.blockarray.sizzle_rock_brick_wall": "Sizzle Rock Brick Wall",
+    "block.blockarray.polished_sizzle_rock": "Polished Sizzle Rock",
+    "block.blockarray.polished_sizzle_rock_stairs": "Polished Sizzle Rock Stairs",
+    "block.blockarray.polished_sizzle_rock_slab": "Polished Sizzle Rock Slab",
+    "block.blockarray.polished_sizzle_rock_wall": "Polished Sizzle Rock Wall",
+    "block.blockarray.chiseled_sizzle_rock": "Chiseled Sizzle Rock",
+    "block.blockarray.sizzle_rock_lantern": "Sizzle Rock Lantern"
 }

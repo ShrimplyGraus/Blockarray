@@ -127,6 +127,20 @@
     "blockarray:polished_seastone_stairs",
     "blockarray:polished_seastone_slab",
     "blockarray:polished_seastone_wall",
-    "blockarray:seastone_pillar"
+    "blockarray:seastone_pillar",
+    "blockarray:sizzle_rock",
+    "blockarray:sizzle_rock_stairs",
+    "blockarray:sizzle_rock_slab",
+    "blockarray:sizzle_rock_wall",
+    "blockarray:sizzle_rock_bricks",
+    "blockarray:sizzle_rock_brick_stairs",
+    "blockarray:sizzle_rock_brick_slab",
+    "blockarray:sizzle_rock_brick_wall",
+    "blockarray:polished_sizzle_rock",
+    "blockarray:polished_sizzle_rock_stairs",
+    "blockarray:polished_sizzle_rock_slab",
+    "blockarray:polished_sizzle_rock_wall",
+    "blockarray:chiseled_sizzle_rock",
+    "blockarray:sizzle_rock_lantern"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "blockarray:block/sizzle_rock_brick_slab"
+    },
+    "type=double": {
+      "model": "blockarray:block/sizzle_rock_bricks"
+    },
+    "type=top": {
+      "model": "blockarray:block/sizzle_rock_brick_slab_top"
+    }
+  }
+}

@@ -6,6 +6,9 @@
     "blockarray:periwinkle_brick_wall",
     "blockarray:seastone_wall",
     "blockarray:seastone_brick_wall",
-    "blockarray:polished_seastone_wall"
+    "blockarray:polished_seastone_wall",
+    "blockarray:sizzle_rock_wall",
+    "blockarray:sizzle_rock_brick_wall",
+    "blockarray:polished_sizzle_rock_wall"
   ]
 }

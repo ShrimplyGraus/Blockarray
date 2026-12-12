@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "blockarray:seastone"
+    "blockarray:seastone",
+    "blockarray:sizzle_rock"
   ]
 }

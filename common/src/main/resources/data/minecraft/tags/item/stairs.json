@@ -7,6 +7,9 @@
     "blockarray:periwinkle_tile_stairs",
     "blockarray:seastone_stairs",
     "blockarray:seastone_brick_stairs",
-    "blockarray:polished_seastone_stairs"
+    "blockarray:polished_seastone_stairs",
+    "blockarray:sizzle_rock_stairs",
+    "blockarray:sizzle_rock_brick_stairs",
+    "blockarray:polished_sizzle_rock_stairs"
   ]
 }

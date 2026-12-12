@@ -1,33 +1,18 @@
 package net.blockarray.init;
 
 import net.blockarray.BlockarrayMain;
-import net.blockarray.block.BlockarrayStairBlock;
-import net.blockarray.block.BuddingGarnetBlock;
-import net.blockarray.block.FeatherBlock;
-import net.blockarray.block.GarnetLampBlock;
-import net.blockarray.block.IronGrateBlock;
-import net.blockarray.block.StickmeshBlock;
+import net.blockarray.block.*;
 import net.blockarray.mixin.FireBlockAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.AmethystBlock;
-import net.minecraft.world.level.block.AmethystClusterBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.GlazedTerracottaBlock;
-import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -109,6 +94,21 @@ public class BlockInit {
     public static Block POLISHED_SEASTONE_WALL;
     public static Block SEASTONE_PILLAR;
 
+    public static Block SIZZLE_ROCK;
+    public static Block SIZZLE_ROCK_STAIRS;
+    public static Block SIZZLE_ROCK_SLAB;
+    public static Block SIZZLE_ROCK_WALL;
+    public static Block SIZZLE_ROCK_BRICKS;
+    public static Block SIZZLE_ROCK_BRICK_STAIRS;
+    public static Block SIZZLE_ROCK_BRICK_SLAB;
+    public static Block SIZZLE_ROCK_BRICK_WALL;
+    public static Block POLISHED_SIZZLE_ROCK;
+    public static Block POLISHED_SIZZLE_ROCK_STAIRS;
+    public static Block POLISHED_SIZZLE_ROCK_SLAB;
+    public static Block POLISHED_SIZZLE_ROCK_WALL;
+    public static Block CHISELED_SIZZLE_ROCK;
+    public static Block SIZZLE_ROCK_LANTERN;
+
     public static void registerBlocks(BiConsumer<Identifier, Block> registrar) {
         MARINE_CLAY = register(registrar, "marine_clay", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL));
         MARINE_TERRACOTTA = register(registrar, "marine_terracotta", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F));
@@ -181,6 +181,21 @@ public class BlockInit {
         POLISHED_SEASTONE_SLAB = registerSlab(registrar, "polished_seastone_slab", POLISHED_SEASTONE);
         POLISHED_SEASTONE_WALL = registerWall(registrar, "polished_seastone_wall", POLISHED_SEASTONE);
         SEASTONE_PILLAR = register(registrar, "seastone_pillar", RotatedPillarBlock::new, BlockBehaviour.Properties.ofLegacyCopy(SEASTONE));
+
+        SIZZLE_ROCK = register(registrar, "sizzle_rock", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F));
+        SIZZLE_ROCK_STAIRS = registerStairs(registrar, "sizzle_rock_stairs", SIZZLE_ROCK);
+        SIZZLE_ROCK_SLAB = registerSlab(registrar, "sizzle_rock_slab", SIZZLE_ROCK);
+        SIZZLE_ROCK_WALL = registerWall(registrar, "sizzle_rock_wall", SIZZLE_ROCK);
+        SIZZLE_ROCK_BRICKS = register(registrar, "sizzle_rock_bricks", Block::new, BlockBehaviour.Properties.ofLegacyCopy(SIZZLE_ROCK));
+        SIZZLE_ROCK_BRICK_STAIRS = registerStairs(registrar, "sizzle_rock_brick_stairs", SIZZLE_ROCK_BRICKS);
+        SIZZLE_ROCK_BRICK_SLAB = registerSlab(registrar, "sizzle_rock_brick_slab", SIZZLE_ROCK_BRICKS);
+        SIZZLE_ROCK_BRICK_WALL = registerWall(registrar, "sizzle_rock_brick_wall", SIZZLE_ROCK_BRICKS);
+        POLISHED_SIZZLE_ROCK = register(registrar, "polished_sizzle_rock", Block::new, BlockBehaviour.Properties.ofLegacyCopy(SIZZLE_ROCK));
+        POLISHED_SIZZLE_ROCK_STAIRS = registerStairs(registrar, "polished_sizzle_rock_stairs", POLISHED_SIZZLE_ROCK);
+        POLISHED_SIZZLE_ROCK_SLAB = registerSlab(registrar, "polished_sizzle_rock_slab", POLISHED_SIZZLE_ROCK);
+        POLISHED_SIZZLE_ROCK_WALL = registerWall(registrar, "polished_sizzle_rock_wall", POLISHED_SIZZLE_ROCK);
+        CHISELED_SIZZLE_ROCK = register(registrar, "chiseled_sizzle_rock",  Block::new, BlockBehaviour.Properties.ofLegacyCopy(SIZZLE_ROCK));
+        SIZZLE_ROCK_LANTERN = register(registrar, "sizzle_rock_lantern", SizzleRockLanternBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(1.5F).sound(SoundType.STONE).lightLevel(state -> state.getValue(GarnetLampBlock.LIT) ? 15 : 0));
     }
 
     public static void registerFlammables() {

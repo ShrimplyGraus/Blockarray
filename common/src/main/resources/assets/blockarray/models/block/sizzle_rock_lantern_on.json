@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "blockarray:block/polished_sizzle_rock",
+    "side": "blockarray:block/sizzle_rock_lantern_on"
+  }
+}
