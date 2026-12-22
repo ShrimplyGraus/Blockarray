@@ -20,10 +20,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 
-import java.util.EnumMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -93,6 +90,8 @@ public class BlockInit {
     public static Block POLISHED_SEASTONE_SLAB;
     public static Block POLISHED_SEASTONE_WALL;
     public static Block SEASTONE_PILLAR;
+
+    private static final Set<Block> SIZZLE_ROCK_BLOCKS = Collections.newSetFromMap(new IdentityHashMap<>());
 
     public static Block SIZZLE_ROCK;
     public static Block SIZZLE_ROCK_STAIRS;
@@ -194,8 +193,23 @@ public class BlockInit {
         POLISHED_SIZZLE_ROCK_STAIRS = registerStairs(registrar, "polished_sizzle_rock_stairs", POLISHED_SIZZLE_ROCK);
         POLISHED_SIZZLE_ROCK_SLAB = registerSlab(registrar, "polished_sizzle_rock_slab", POLISHED_SIZZLE_ROCK);
         POLISHED_SIZZLE_ROCK_WALL = registerWall(registrar, "polished_sizzle_rock_wall", POLISHED_SIZZLE_ROCK);
-        CHISELED_SIZZLE_ROCK = register(registrar, "chiseled_sizzle_rock",  Block::new, BlockBehaviour.Properties.ofLegacyCopy(SIZZLE_ROCK));
+        CHISELED_SIZZLE_ROCK = register(registrar, "chiseled_sizzle_rock", Block::new, BlockBehaviour.Properties.ofLegacyCopy(SIZZLE_ROCK));
         SIZZLE_ROCK_LANTERN = register(registrar, "sizzle_rock_lantern", SizzleRockLanternBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(1.5F).sound(SoundType.STONE).lightLevel(state -> state.getValue(GarnetLampBlock.LIT) ? 15 : 0));
+
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_STAIRS);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_SLAB);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_WALL);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_BRICKS);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_BRICK_STAIRS);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_BRICK_SLAB);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_BRICK_WALL);
+        SIZZLE_ROCK_BLOCKS.add(POLISHED_SIZZLE_ROCK);
+        SIZZLE_ROCK_BLOCKS.add(POLISHED_SIZZLE_ROCK_STAIRS);
+        SIZZLE_ROCK_BLOCKS.add(POLISHED_SIZZLE_ROCK_SLAB);
+        SIZZLE_ROCK_BLOCKS.add(POLISHED_SIZZLE_ROCK_WALL);
+        SIZZLE_ROCK_BLOCKS.add(CHISELED_SIZZLE_ROCK);
+        SIZZLE_ROCK_BLOCKS.add(SIZZLE_ROCK_LANTERN);
     }
 
     public static void registerFlammables() {
@@ -249,7 +263,11 @@ public class BlockInit {
 
     private static void registerBlockItem(BiConsumer<Identifier, Item> registrar, String id, Block block, BiFunction<Block, Item.Properties, Item> itemFactory) {
         Identifier identifier = BlockarrayMain.identifierOf(id);
-        Item item = itemFactory.apply(block, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, identifier)).useBlockDescriptionPrefix());
+        Item.Properties properties = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, identifier)).useBlockDescriptionPrefix();
+        if (SIZZLE_ROCK_BLOCKS.contains(block)) {
+            properties = properties.fireResistant();
+        }
+        Item item = itemFactory.apply(block, properties);
         registrar.accept(identifier, item);
         ItemInit.TAB_ITEMS.add(item);
     }
